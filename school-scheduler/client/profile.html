@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет - School Scheduler</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">📅 School Scheduler</a>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="themeToggle">🌙</button>
+          <span id="userName" class="user-name"></span>
+          <button class="btn btn-outline" id="logoutBtn">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="profile-page">
+    <div class="container">
+      <div class="profile-header">
+        <h1>Мои расписания</h1>
+        <div class="profile-stats">
+          <span id="scheduleCount">0</span> / 5 расписаний
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a href="create.html" class="btn btn-primary" id="createBtn">+ Создать расписание</a>
+      </div>
+
+      <div id="schedulesList" class="schedules-grid"></div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-icon">📋</div>
+        <h2>У вас пока нет расписаний</h2>
+        <p>Создайте первое расписание, чтобы начать работу</p>
+        <a href="create.html" class="btn btn-primary">Создать расписание</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
