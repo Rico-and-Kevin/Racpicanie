@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просмотр расписания - School Scheduler</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/schedule.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">📅 School Scheduler</a>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="themeToggle">🌙</button>
+          <a href="profile.html" class="btn btn-outline">Личный кабинет</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="view-page">
+    <div class="container">
+      <div class="view-header">
+        <h1 id="scheduleTitle"></h1>
+        <div class="view-actions">
+          <button class="btn btn-secondary" id="downloadTeachersBtn">📥 Расписание учителей</button>
+          <button class="btn btn-secondary" id="downloadClassesBtn">📥 Расписание классов</button>
+          <button class="btn btn-outline" id="editBtn">✏️ Редактировать</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="teachers">Для учителей</button>
+        <button class="tab" data-tab="classes">Для классов</button>
+      </div>
+
+      <div class="tab-content active" data-tab="teachers">
+        <div id="teachersSchedule" class="schedule-table-wrapper"></div>
+      </div>
+
+      <div class="tab-content" data-tab="classes">
+        <div id="classesSchedule" class="schedule-table-wrapper"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/scheduleView.js"></script>
+</body>
+</html>
