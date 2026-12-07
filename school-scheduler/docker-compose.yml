@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Опционально: PostgreSQL вместо SQLite
+  postgres:
+    image: postgres:16-alpine
+    container_name: scheduler-db
+    environment:
+      POSTGRES_USER: scheduler
+      POSTGRES_PASSWORD: scheduler_pass
+      POSTGRES_DB: scheduler
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    profiles:
+      - postgres  # Запускается только через: docker-compose --profile postgres up
+
+  # Backend
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scheduler-server
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_PATH=/app/data/scheduler.db
+      - SESSION_SECRET=${SESSION_SECRET}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - ROOT_EMAIL=${ROOT_EMAIL}
+      - ROOT_PASSWORD=${ROOT_PASSWORD}
+      - CLIENT_URL=${CLIENT_URL}
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    depends_on: []
+
+volumes:
+  postgres_data:
