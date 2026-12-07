@@ -1,0 +1,32 @@
+{
+  "name": "school-scheduler",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "nodemon server/index.js",
+    "dev:client": "live-server client --port=5500 --no-browser",
+    "start": "node server/index.js",
+    "migrate": "node server/migrations/run.js",
+    "seed:root": "node server/seeds/rootUser.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "better-sqlite3": "^11.3.0",
+    "bcrypt": "^5.1.1",
+    "nodemailer": "^6.9.15",
+    "exceljs": "^4.4.0",
+    "joi": "^17.13.3",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.5",
+    "uuid": "^10.0.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7",
+    "live-server": "^1.2.2",
+    "concurrently": "^9.0.1"
+  }
+}
