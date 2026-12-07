@@ -1,8 +1,9 @@
 node_modules/
 data/
+uploads/*
+!uploads/.gitkeep
 .env
 *.db
 *.db-journal
-uploads/
-.DS_Store
 *.log
+.DS_Store
