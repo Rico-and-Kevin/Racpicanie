@@ -9,6 +9,7 @@ import { userRoutes } from './routes/user.routes.js';
 import { scheduleRoutes } from './routes/schedule.routes.js';
 import { adminRoutes } from './routes/admin.routes.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { setupSession } from './config/session.js';
 
 dotenv.config();
 
