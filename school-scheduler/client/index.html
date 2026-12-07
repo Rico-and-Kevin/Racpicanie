@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Scheduler - Сервис составления школьного расписания</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">📅 School Scheduler</div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="themeToggle">🌙</button>
+          <a href="login.html" class="btn btn-outline">Войти</a>
+          <a href="create.html" class="btn btn-primary">Создать расписание</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Автоматическое составление школьного расписания</h1>
+        <p class="hero-subtitle">
+          Забудьте о ручном составлении расписания. Наш сервис учтёт все ограничения: 
+          загрузку учителей, методические дни, смены, подгруппы и построит оптимальное расписание за секунды.
+        </p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary btn-lg">Начать бесплатно</a>
+          <a href="#features" class="btn btn-outline btn-lg">Узнать больше</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">Возможности</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Быстрая генерация</h3>
+          <p>Алгоритм с ограничениями построит расписание за секунды, учитывая все ваши требования.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Учёт ограничений</h3>
+          <p>Методические дни, нагрузка учителей, смены, подгруппы — всё автоматически.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Экспорт в Excel</h3>
+          <p>Скачивайте расписание для учителей и учеников в удобном формате XLSX.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Редактирование</h3>
+          <p>Вносите правки вручную после автоматической генерации.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 School Scheduler. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>
