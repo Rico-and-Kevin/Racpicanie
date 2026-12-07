@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Создание расписания - School Scheduler</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/wizard.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">📅 School Scheduler</a>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="themeToggle">🌙</button>
+          <a href="profile.html" class="btn btn-outline">Личный кабинет</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wizard-page">
+    <div class="container">
+      <div class="wizard-header">
+        <h1>Создание расписания</h1>
+        <div class="progress-bar">
+          <div class="progress-step active" data-step="1">
+            <div class="step-number">1</div>
+            <div class="step-label">Учителя и предметы</div>
+          </div>
+          <div class="progress-step" data-step="2">
+            <div class="step-number">2</div>
+            <div class="step-label">Методический день</div>
+          </div>
+          <div class="progress-step" data-step="3">
+            <div class="step-number">3</div>
+            <div class="step-label">Классы</div>
+          </div>
+          <div class="progress-step" data-step="4">
+            <div class="step-number">4</div>
+            <div class="step-label">Назначения</div>
+          </div>
+          <div class="progress-step" data-step="5">
+            <div class="step-number">5</div>
+            <div class="step-label">Время уроков</div>
+          </div>
+          <div class="progress-step" data-step="6">
+            <div class="step-number">6</div>
+            <div class="step-label">Генерация</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-content">
+        <!-- Шаг 1: Учителя и предметы -->
+        <div class="wizard-step active" data-step="1">
+          <h2>Учителя и предметы</h2>
+          
+          <div class="form-section">
+            <h3>Основные параметры</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="scheduleTitle">Название расписания</label>
+                <input type="text" id="scheduleTitle" required placeholder="Например: Расписание 2026-2027">
+              </div>
+              <div class="form-group">
+                <label for="workDays">Учебных дней в неделе</label>
+                <select id="workDays">
+                  <option value="5">5 дней (пятидневка)</option>
+                  <option value="6">6 дней (шестидневка)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Предметы</h3>
+            <div id="subjectsList" class="tag-list"></div>
+            <div class="add-row">
+              <input type="text" id="newSubject" placeholder="Введите предмет">
+              <button class="btn btn-secondary" id="addSubjectBtn">Добавить</button>
+            </div>
+            <small>Стандартные: Математика, Русский язык, Литература, История, Английский язык, Физика, Химия, Биология, География, Информатика, Технология, Физкультура, Музыка, ИЗО, ОБЖ</small>
+          </div>
+
+          <div class="form-section">
+            <h3>Учителя</h3>
+            <p class="section-hint">Добавьте учителей и укажите, какие предметы они ведут. Один учитель может вести несколько предметов.</p>
+            <div id="teachersList"></div>
+            <button class="btn btn-secondary" id="addTeacherBtn">+ Добавить учителя</button>
+          </div>
+        </div>
+
+        <!-- Шаг 2: Методический день -->
+        <div class="wizard-step" data-step="2">
+          <h2>Методический день</h2>
+          <p class="section-hint">Выберите, будет ли у учителей методический день (день без уроков). Если да — отметьте дни для каждого учителя.</p>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="hasMethodDays"> Есть методические дни
+            </label>
+          </div>
+
+          <div id="methodDaysSection" style="display: none;">
+            <div id="methodDaysList"></div>
+          </div>
+        </div>
+
+        <!-- Шаг 3: Классы -->
+        <div class="wizard-step" data-step="3">
+          <h2>Классы</h2>
+          <p class="section-hint">Добавьте классы и укажите, в какой смене они учатся.</p>
+
+          <div class="form-section">
+            <h3>Количество смен</h3>
+            <div class="form-group">
+              <select id="shiftsCount">
+                <option value="1">1 смена</option>
+                <option value="2" selected>2 смены</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Классы</h3>
+            <div id="classesList"></div>
+            <button class="btn btn-secondary" id="addClassBtn">+ Добавить класс</button>
+          </div>
+        </div>
+
+        <!-- Шаг 4: Назначения -->
+        <div class="wizard-step" data-step="4">
+          <h2>Назначения учителей к классам</h2>
+          <p class="section-hint">Укажите, какой учитель ведёт какой предмет в каком классе и сколько уроков в неделю.</p>
+
+          <div id="assignmentsList"></div>
+          <button class="btn btn-secondary" id="addAssignmentBtn">+ Добавить назначение</button>
+
+          <div class="alert alert-info">
+            <strong>Подгруппы:</strong> Для предметов Английский язык, Информатика, Технология отметьте галочку "Подгруппа", если класс делится на 2 группы.
+          </div>
+        </div>
+
+        <!-- Шаг 5: Время уроков -->
+        <div class="wizard-step" data-step="5">
+          <h2>Время уроков</h2>
+          <p class="section-hint">Укажите время начала и окончания каждого урока для каждой смены.</p>
+
+          <div id="timeslotsSection"></div>
+        </div>
+
+        <!-- Шаг 6: Генерация -->
+        <div class="wizard-step" data-step="6">
+          <h2>Генерация расписания</h2>
+          <p class="section-hint">Проверьте введённые данные и запустите генерацию.</p>
+
+          <div id="summarySection" class="summary"></div>
+
+          <div class="wizard-actions-final">
+            <button class="btn btn-primary btn-lg" id="generateBtn">
+              <span class="btn-text">Сгенерировать расписание</span>
+              <span class="btn-loader" style="display: none;">⏳ Генерация...</span>
+            </button>
+          </div>
+
+          <div id="generateResult" style="display: none;"></div>
+        </div>
+      </div>
+
+      <div class="wizard-footer">
+        <button class="btn btn-outline" id="prevBtn" style="display: none;">← Назад</button>
+        <button class="btn btn-primary" id="nextBtn">Далее →</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/steps/step1-teachers.js"></script>
+  <script src="js/steps/step2-methodDay.js"></script>
+  <script src="js/steps/step3-classes.js"></script>
+  <script src="js/steps/step4-assignments.js"></script>
+  <script src="js/steps/step5-timeslots.js"></script>
+  <script src="js/steps/step6-generate.js"></script>
+</body>
+</html>
